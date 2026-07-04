@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-8">
+        <div class="glass-card">
+            <h2 class="mb-4"><i class="fas fa-cloud-upload-alt me-2"></i>Upload a Book</h2>
+            
+            <form method="POST" action="{{ url_for('book.upload_book') }}" enctype="multipart/form-data">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Book Title</label>
+                        <input type="text" name="title" class="form-control" required placeholder="e.g. Atomic Habits">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Author (Optional)</label>
+                        <input type="text" name="author" class="form-control" placeholder="e.g. James Clear">
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label">Input Method</label>
+                    <select name="input_method" id="inputMethod" class="form-select" onchange="toggleInput()">
+                        <option value="pdf">Upload PDF Document</option>
+                        <option value="txt">Upload TXT File</option>
+                        <option value="paste">Paste Text</option>
+                    </select>
+                </div>
+
+                <div id="fileUploadGroup" class="mb-4">
+                    <label class="form-label">Choose File</label>
+                    <input type="file" name="file" class="form-control" accept=".txt,.pdf">
+                    <small class="text-muted-custom">Maximum size 50MB. Text extraction from PDF may take a moment.</small>
+                </div>
+
+                <div id="pasteTextGroup" class="mb-4" style="display: none;">
+                    <label class="form-label">Paste Text Content</label>
+                    <textarea name="pasted_text" class="form-control" rows="8" placeholder="Paste the full text here..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary-custom w-100 py-3" id="submitBtn">
+                    <i class="fas fa-upload me-2"></i>Upload and Process
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    function toggleInput() {
+        const method = document.getElementById('inputMethod').value;
+        const fileGroup = document.getElementById('fileUploadGroup');
+        const pasteGroup = document.getElementById('pasteTextGroup');
+        
+        if (method === 'paste') {
+            fileGroup.style.display = 'none';
+            pasteGroup.style.display = 'block';
+        } else {
+            fileGroup.style.display = 'block';
+            pasteGroup.style.display = 'none';
+        }
+    }
+</script>
+{% endblock %}

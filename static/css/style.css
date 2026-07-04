@@ -1,0 +1,245 @@
+:root {
+    /* Dark Theme (Default) */
+    --glass-bg: rgba(255, 255, 255, 0.05); /* slightly subtler glass background */
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --glass-highlight: rgba(255, 255, 255, 0.15);
+    --text-primary: #f8f9fa;
+    --text-muted: #adb5bd;
+    --primary-color: #343a40; /* Dark gray for primary elements instead of cyan */
+    --secondary-color: #212529; /* Darker gray for secondary accents */
+    --bg-gradient: linear-gradient(135deg, #121212 0%, #1c1c1c 100%); /* Elegant black gradient */
+    --nav-bg: rgba(0, 0, 0, 0.5); /* Darker navbar */
+    --input-bg: rgba(255, 255, 255, 0.05);
+    --input-focus-bg: rgba(255, 255, 255, 0.1);
+    --input-text: #fff;
+    --dropdown-bg: #212529;
+    --btn-glass-bg: rgba(255, 255, 255, 0.1);
+    --btn-glass-hover: rgba(255, 255, 255, 0.2);
+    --btn-glass-text: #fff;
+    --text-muted-custom: rgba(255, 255, 255, 0.6);
+    --flashcard-back-bg: rgba(0, 0, 0, 0.6);
+    --mindmap-bg: #f8f9fa; /* Keep mindmap light for D3 legibility */
+    --nav-text: #fff;
+}
+
+[data-theme="light"] {
+    /* Light Theme */
+    --glass-bg: rgba(255, 255, 255, 0.5);
+    --glass-border: rgba(255, 255, 255, 0.5);
+    --glass-highlight: rgba(255, 255, 255, 0.8);
+    --text-primary: #212529;
+    --text-muted: #6c757d;
+    --primary-color: #0d6efd;
+    --secondary-color: #6610f2;
+    --bg-gradient: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+    --nav-bg: rgba(255, 255, 255, 0.7);
+    --input-bg: rgba(255, 255, 255, 0.8);
+    --input-focus-bg: #fff;
+    --input-text: #212529;
+    --dropdown-bg: #ffffff;
+    --btn-glass-bg: rgba(255, 255, 255, 0.6);
+    --btn-glass-hover: rgba(255, 255, 255, 0.9);
+    --btn-glass-text: #212529;
+    --text-muted-custom: rgba(0, 0, 0, 0.6);
+    --flashcard-back-bg: rgba(255, 255, 255, 0.9);
+    --mindmap-bg: rgba(248, 249, 250, 1);
+    --nav-text: #212529;
+}
+
+body {
+    background: var(--bg-gradient);
+    background-attachment: fixed;
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    transition: background 0.5s ease, color 0.5s ease;
+}
+
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.5s ease, border-color 0.5s ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.2);
+}
+
+.glass-nav {
+    background: var(--nav-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--glass-border);
+    transition: background 0.5s ease, border-color 0.5s ease;
+}
+
+.navbar-brand, .nav-link {
+    color: var(--nav-text) !important;
+    font-weight: 500;
+    transition: color 0.5s ease;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+}
+
+.form-control, .form-select {
+    background: var(--input-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--input-text);
+    border-radius: 10px;
+    transition: background 0.5s ease, color 0.5s ease, border-color 0.5s ease;
+}
+
+.form-control:focus, .form-select:focus {
+    background: var(--input-focus-bg);
+    border-color: #6c757d; /* Neutral gray border on focus */
+    color: var(--input-text);
+    box-shadow: 0 0 0 0.25rem rgba(255, 255, 255, 0.1); /* Subtle white glow */
+}
+
+.form-select option {
+    background-color: var(--dropdown-bg) !important;
+    color: var(--input-text) !important;
+}
+
+.form-control::placeholder {
+    color: var(--text-muted-custom);
+}
+
+.btn-glass {
+    background: var(--btn-glass-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--btn-glass-text);
+    border-radius: 10px;
+    padding: 10px 20px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-glass:hover {
+    background: var(--btn-glass-hover);
+    color: var(--btn-glass-text);
+}
+
+.btn-primary-custom {
+    background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+    border: none;
+    color: white;
+    font-weight: bold;
+    border-radius: 10px;
+}
+
+.btn-primary-custom:hover {
+    opacity: 0.9;
+    color: white;
+}
+
+.flashcard {
+    perspective: 1000px;
+    width: 100%;
+    height: 250px;
+    margin-bottom: 30px;
+}
+
+.flashcard-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+    cursor: pointer;
+}
+
+.flashcard.flipped .flashcard-inner {
+    transform: rotateY(180deg);
+}
+
+.flashcard-front, .flashcard-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    border-radius: 15px;
+    transition: background 0.5s ease, border-color 0.5s ease;
+    overflow-y: auto;
+}
+
+/* Custom Scrollbar for flashcards */
+.flashcard-front::-webkit-scrollbar, .flashcard-back::-webkit-scrollbar {
+    width: 6px;
+}
+.flashcard-front::-webkit-scrollbar-track, .flashcard-back::-webkit-scrollbar-track {
+    background: transparent;
+}
+.flashcard-front::-webkit-scrollbar-thumb, .flashcard-back::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+}
+
+.flashcard-front {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+}
+
+.flashcard-back {
+    background: var(--flashcard-back-bg);
+    border: 1px solid var(--glass-border);
+    transform: rotateY(180deg);
+}
+
+#mindmap-container {
+    width: 100%;
+    height: 600px;
+    background: var(--mindmap-bg) !important; 
+    border-radius: 15px;
+    overflow: hidden;
+    transition: background 0.5s ease;
+}
+
+.text-muted-custom {
+    color: var(--text-muted-custom) !important;
+    transition: color 0.5s ease;
+}
+
+.text-white {
+    color: var(--text-primary) !important; /* Forces elements heavily using .text-white to map to primary color in light mode */
+}
+.text-white-50 {
+    color: var(--text-muted-custom) !important;
+}
+
+/* Custom Alert */
+.alert-glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    color: var(--text-primary);
+    transition: background 0.5s ease, color 0.5s ease;
+}
+
+/* Mobile Navigation Dropdown */
+@media (max-width: 991.98px) {
+    .navbar-collapse {
+        background: var(--nav-bg);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid var(--glass-border);
+        border-radius: 10px;
+        padding: 1rem;
+        margin-top: 10px;
+    }
+}

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <a href="{{ url_for('book.dashboard') }}" class="btn btn-glass mb-3"><i class="fas fa-arrow-left me-2"></i>Back to Library</a>
+        <div class="glass-card d-flex justify-content-between align-items-center">
+            <div>
+                <h1 class="mb-1">{{ book.title }}</h1>
+                <p class="text-white mb-0"><i class="fas fa-user me-2"></i>{{ book.author or 'Unknown Author' }} | <i class="fas fa-calendar me-2"></i>{{ book.upload_date.strftime('%b %d, %Y') }}</p>
+            </div>
+            <span class="badge bg-primary fs-6">{{ book.status }}</span>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="glass-card h-100 text-center py-5">
+            <i class="fas fa-file-alt fa-4x mb-3 text-white"></i>
+            <h3>Summaries</h3>
+            <p class="text-muted-custom">Generate or view short, medium, and detailed summaries.</p>
+            <a href="{{ url_for('summary.view_or_generate_summary', book_id=book.id) }}" class="btn btn-primary-custom px-4">Workspace</a>
+        </div>
+    </div>
+    
+    <div class="col-md-6 mb-4">
+        <div class="glass-card h-100 text-center py-5">
+            <i class="fas fa-project-diagram fa-4x mb-3 text-white"></i>
+            <h3>Mind Map</h3>
+            <p class="text-muted-custom">Visualize the core concepts in an interactive map.</p>
+            <a href="{{ url_for('mindmap.view_or_generate_mindmap', book_id=book.id) }}" class="btn btn-primary-custom px-4">Workspace</a>
+        </div>
+    </div>
+    
+    <div class="col-md-6 mb-4">
+        <div class="glass-card h-100 text-center py-5">
+            <i class="fas fa-layer-group fa-4x mb-3 text-white"></i>
+            <h3>Flashcards</h3>
+            <p class="text-muted-custom">Study with auto-generated flashcards for active recall.</p>
+            <a href="{{ url_for('flashcard.view_or_generate_flashcards', book_id=book.id) }}" class="btn btn-primary-custom px-4">Workspace</a>
+        </div>
+    </div>
+    
+    <div class="col-md-6 mb-4">
+        <div class="glass-card h-100 text-center py-5">
+            <i class="fas fa-question-circle fa-4x mb-3 text-white"></i>
+            <h3>Q&A Practice</h3>
+            <p class="text-muted-custom">Test yourself with question and answer pairs.</p>
+            <a href="{{ url_for('qa.view_or_generate_qa', book_id=book.id) }}" class="btn btn-primary-custom px-4">Workspace</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

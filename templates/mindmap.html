@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block head %}
+<script src="https://d3js.org/d3.v7.min.js"></script>
+{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <a href="{{ url_for('book.view_book', book_id=book.id) }}" class="btn btn-glass mb-3"><i class="fas fa-arrow-left me-2"></i>Back to Book Hub</a>
+        <div class="glass-card">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="mb-0">Concept Map: {{ book.title }}</h2>
+                {% if not mindmap %}
+                <form method="POST" action="{{ url_for('mindmap.view_or_generate_mindmap', book_id=book.id) }}">
+                    <button type="submit" class="btn btn-primary-custom" onclick="document.getElementById('loading').style.display='block';">
+                        <i class="fas fa-magic me-2"></i>Generate Map
+                    </button>
+                </form>
+                {% endif %}
+            </div>
+
+            <div id="loading" class="text-center my-4" style="display: none;">
+                <div class="spinner-border text-light" role="status"></div>
+                <p class="mt-2 text-white">Extracting concepts...</p>
+            </div>
+
+            {% if mindmap %}
+            <div id="mindmap-container" class="shadow-sm"></div>
+            {% else %}
+            <div class="text-center py-5 text-muted-custom">
+                <i class="fas fa-project-diagram fa-3x mb-3"></i>
+                <p>No mind map generated yet. Click Generate Map to extract concepts.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+{% if mindmap %}
+<script id="mindmap-data" type="application/json">
+    {{ mindmap.mindmap_json | safe }}
+</script>
+<script>
+    const data = JSON.parse(document.getElementById("mindmap-data").textContent);
+    
+    // D3.js Tree layout logic
+    const container = document.getElementById("mindmap-container");
+    const width = container.clientWidth;
+    const height = container.clientHeight;
+
+    const baseSvg = d3.select("#mindmap-container").append("svg")
+        .attr("width", width)
+        .attr("height", height)
+        .style("cursor", "grab")
+        .style("user-select", "none");
+
+    baseSvg.on("mousedown", () => baseSvg.style("cursor", "grabbing"))
+           .on("mouseup", () => baseSvg.style("cursor", "grab"))
+           .on("mouseleave", () => baseSvg.style("cursor", "grab"));
+        
+    const svg = baseSvg.append("g");
+
+    // Add zoom and pan behavior
+    const zoom = d3.zoom()
+        .scaleExtent([0.1, 4])
+        .on("zoom", (event) => {
+            svg.attr("transform", event.transform);
+        });
+
+    baseSvg.call(zoom);
+    
+    // Apply initial center transform
+    baseSvg.call(zoom.transform, d3.zoomIdentity.translate(width / 4, height / 2));
+
+    const treeData = d3.hierarchy(data);
+    
+    // Adjust layout sizing
+    const treeMap = d3.tree().size([height - 100, width / 2]);
+    const nodes = treeMap(treeData);
+
+    const link = svg.selectAll(".link")
+        .data(nodes.descendants().slice(1))
+        .enter().append("path")
+        .attr("class", "link")
+        .style("fill", "none")
+        .style("stroke", "#4facfe")
+        .style("stroke-width", "2px")
+        .attr("d", d => {
+            return "M" + d.y + "," + d.x
+                + "C" + (d.y + d.parent.y) / 2 + "," + d.x
+                + " " + (d.y + d.parent.y) / 2 + "," + d.parent.x
+                + " " + d.parent.y + "," + d.parent.x;
+        });
+
+    const node = svg.selectAll(".node")
+        .data(nodes.descendants())
+        .enter().append("g")
+        .attr("class", d => "node" + (d.children ? " node--internal" : " node--leaf"))
+        .attr("transform", d => `translate(${d.y},${d.x})`);
+
+    node.append("circle")
+        .attr("r", 8)
+        .style("fill", d => d.children ? "#00f2fe" : "#fff")
+        .style("stroke", "#4facfe")
+        .style("stroke-width", "2px");
+
+    node.append("text")
+        .attr("dy", ".35em")
+        .attr("x", d => d.children ? -13 : 13)
+        .style("text-anchor", d => d.children ? "end" : "start")
+        .style("font-size", "14px")
+        .style("font-family", "Inter")
+        .style("fill", "#333")
+        .style("font-weight", d => d.depth === 0 ? "bold" : "normal")
+        .text(d => d.data.name);
+
+</script>
+{% endif %}
+{% endblock %}
